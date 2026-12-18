@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/ChoiceRoles.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.RoleSyntax
+module
+
+public import StrandsLean.CPSA.RoleSyntax
+
+@[expose] public section
 
 /-!
 # CPSA choice expansion for shared-prefix roles

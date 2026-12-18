@@ -5,7 +5,11 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/nsl/NSL_secrecy_initiator.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSL.NSLInitiator
+module
+
+public import StrandsLean.Original.Examples.NSL.NSLInitiator
+
+@[expose] public section
 
 /-!
 # NSL: secrecy of the initiator's nonce

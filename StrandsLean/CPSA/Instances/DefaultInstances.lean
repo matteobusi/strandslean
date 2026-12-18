@@ -5,13 +5,17 @@ Released under the license found in the LICENSE file.
 Port of `CPSA/Instances/EmbeddedTraceStrands.v` and `CPSA/Instances/DefaultInstances.v`
 (with `Common/DefaultInstanceFunctor.v`) from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Bundles
-import StrandsLean.Common.BundleInductive
-import StrandsLean.Common.MinimalMPT
-import StrandsLean.Common.StrandsTactics
-import StrandsLean.Common.EmbeddedTraceStrands
-import StrandsLean.Common.SanityTactics
-import StrandsLean.CPSA.Instances.UTermsTactics
+module
+
+public import StrandsLean.Common.Bundles
+public import StrandsLean.Common.BundleInductive
+public import StrandsLean.Common.MinimalMPT
+public import StrandsLean.Common.StrandsTactics
+public import StrandsLean.Common.EmbeddedTraceStrands
+public import StrandsLean.Common.SanityTactics
+public import StrandsLean.CPSA.Instances.UTermsTactics
+
+@[expose] public section
 
 /-!
 # Default CPSA instances

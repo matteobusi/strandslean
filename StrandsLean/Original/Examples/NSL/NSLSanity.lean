@@ -4,12 +4,16 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Examples/nsl/NSL_sanity.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSL.NSLAuthInitiator
-import StrandsLean.Original.Examples.NSL.NSLAuthResponder
-import StrandsLean.Original.Examples.NSL.NSLAuthResponderSimple
-import StrandsLean.Original.Examples.NSL.NSLSecrecyInitiator
-import StrandsLean.Original.Examples.NSL.NSLSecrecyResponder
-import StrandsLean.Original.Examples.NSL.NSLSecrecyResponderSimple
+module
+
+public import StrandsLean.Original.Examples.NSL.NSLAuthInitiator
+public import StrandsLean.Original.Examples.NSL.NSLAuthResponder
+public import StrandsLean.Original.Examples.NSL.NSLAuthResponderSimple
+public import StrandsLean.Original.Examples.NSL.NSLSecrecyInitiator
+public import StrandsLean.Original.Examples.NSL.NSLSecrecyResponder
+public import StrandsLean.Original.Examples.NSL.NSLSecrecyResponderSimple
+
+@[expose] public section
 
 /-!
 # Sanity checks for NSL

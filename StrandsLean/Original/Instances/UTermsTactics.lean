@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Instances/UTermsTactics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.StrandsTactics
-import StrandsLean.Original.Instances.UTerms
+module
+
+public import StrandsLean.Common.StrandsTactics
+public import StrandsLean.Original.Instances.UTerms
+
+@[expose] public section
 
 /-!
 # Term tactics for `UTerms`

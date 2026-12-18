@@ -5,8 +5,12 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/nsl/NSL_auth_initiator.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSL.NSLResponder
-import StrandsLean.Original.Examples.NSL.NSLSecrecyInitiatorSimple
+module
+
+public import StrandsLean.Original.Examples.NSL.NSLResponder
+public import StrandsLean.Original.Examples.NSL.NSLSecrecyInitiatorSimple
+
+@[expose] public section
 
 /-!
 # NSL: authentication guarantee for the initiator

@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/Semantics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.ChoiceRoles
+module
+
+public import StrandsLean.CPSA.ChoiceRoles
+
+@[expose] public section
 
 /-!
 # Operational semantics of CPSA protocols

@@ -5,7 +5,12 @@ Released under the license found in the LICENSE file.
 Part of the port of `Common/StrandsTacticsFunctor.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import Lean.Meta.Tactic.Simp.RegisterCommand
+module
+
+public import Lean.Meta.Tactic.Simp.RegisterCommand
+public meta import Lean.Meta.Tactic.Simp.Attr
+
+@[expose] public section
 
 /-!
 # Simp sets used by the strand tactics

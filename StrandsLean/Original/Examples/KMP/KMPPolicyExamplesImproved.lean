@@ -5,8 +5,12 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/kmp/KMP_policy_examples_improved.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.KMP.KMPPolicyExamples
-import StrandsLean.Original.Examples.KMP.KMPClosureImproved
+module
+
+public import StrandsLean.Original.Examples.KMP.KMPPolicyExamples
+public import StrandsLean.Original.Examples.KMP.KMPClosureImproved
+
+@[expose] public section
 
 /-!
 # Example policies and the improved closure

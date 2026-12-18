@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Instances/UTermTacticsTests.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+
+@[expose] public section
 
 /-!
 # Tests of the term tactics

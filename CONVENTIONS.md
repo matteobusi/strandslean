@@ -23,6 +23,15 @@ Rocq `Dir/Sub/file_name.v` ↦ Lean `StrandsLean/Dir/Sub/FileName.lean`
 `Original/Instances`, `Original/Examples/{SimpleAuth,NSL,NSOriginal,KMP}`.
 Every file starts with the copyright header and `Port of \`<rocq path>\``.
 
+## Module system
+
+Every file is a Lean module: after the copyright header it starts with `module`, then
+`public import …` lines, then `@[expose] public section`, so all declarations and their
+bodies are visible downstream (the witness proofs compute with `decide +kernel`).
+Tactic files also `public meta import Lean` and mark their metaprograms `meta def`.
+Avoid `split` in `Decidable` instances that kernel `decide` must unfold: it goes through
+a private match splitter that other modules cannot see.
+
 ## From module functors to type classes
 
 | Rocq | Lean |

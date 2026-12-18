@@ -5,8 +5,12 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/ns_original/NS_orig_auth_responder_simple.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSOriginal.NSOrigInitiator
-import StrandsLean.Original.Examples.NSOriginal.NSOrigResponder
+module
+
+public import StrandsLean.Original.Examples.NSOriginal.NSOrigInitiator
+public import StrandsLean.Original.Examples.NSOriginal.NSOrigResponder
+
+@[expose] public section
 
 /-!
 # Responder's guarantee in the original Needham-Schroeder protocol

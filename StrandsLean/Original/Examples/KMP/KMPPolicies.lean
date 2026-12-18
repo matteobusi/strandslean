@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Examples/kmp/KMP_policies.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
-import StrandsLean.Original.Instances.Penetrator
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+public import StrandsLean.Original.Instances.Penetrator
+
+@[expose] public section
 
 /-!
 # Key management policies

@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/RoleSyntax.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.Instances.DefaultInstances
+module
+
+public import StrandsLean.CPSA.Instances.DefaultInstances
+
+@[expose] public section
 
 /-!
 # CPSA direct syntax

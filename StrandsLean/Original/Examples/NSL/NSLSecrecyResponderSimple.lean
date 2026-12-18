@@ -5,7 +5,11 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/nsl/NSL_secrecy_responder_simple.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSL.NSLResponder
+module
+
+public import StrandsLean.Original.Examples.NSL.NSLResponder
+
+@[expose] public section
 
 /-!
 # NSL: secrecy of the responder's nonce, with a simpler invariant

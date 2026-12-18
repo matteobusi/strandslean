@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/ProtocolExamples.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.Semantics
+module
+
+public import StrandsLean.CPSA.Semantics
+
+@[expose] public section
 
 /-!
 # CPSA direct syntax examples

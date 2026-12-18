@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/BundleInductive.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Bundles
-import Mathlib.Data.List.Dedup
+module
+
+public import StrandsLean.Common.Bundles
+public import Mathlib.Data.List.Dedup
+
+@[expose] public section
 
 /-!
 # An inductive characterization of bundles

@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Instances/Penetrator.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
-import StrandsLean.Common.MinimalMPT
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+public import StrandsLean.Common.MinimalMPT
+
+@[expose] public section
 
 /-!
 # Penetrator strands

@@ -4,10 +4,14 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/PaperExamples.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.ChoiceRoles
-import StrandsLean.CPSA.ProtocolExamples
-import StrandsLean.CPSA.ComputableSemantics
-import StrandsLean.CPSA.LabelledSemantics
+module
+
+public import StrandsLean.CPSA.ChoiceRoles
+public import StrandsLean.CPSA.ProtocolExamples
+public import StrandsLean.CPSA.ComputableSemantics
+public import StrandsLean.CPSA.LabelledSemantics
+
+@[expose] public section
 
 /-!
 # Paper examples

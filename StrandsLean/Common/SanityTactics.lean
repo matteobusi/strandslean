@@ -4,9 +4,14 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/SanityTactics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.BundleInductive
-import StrandsLean.Common.MinimalMPT
-import StrandsLean.Common.StrandsTactics
+module
+
+public import StrandsLean.Common.BundleInductive
+public import StrandsLean.Common.MinimalMPT
+public import StrandsLean.Common.StrandsTactics
+public meta import Lean
+
+@[expose] public section
 
 /-!
 # Sanity tactics
@@ -181,7 +186,7 @@ open Lean Meta Elab Tactic
 /-- Evaluate a list expression to the list of its elements, by repeated weak-head
 normalization (unfolding definitions such as `List.reverse`); `none` if it is not a
 closed list. -/
-partial def evalListLit? (e : Expr) : MetaM (Option (List Expr)) := do
+meta partial def evalListLit? (e : Expr) : MetaM (Option (List Expr)) := do
   let e ← whnf e
   if e.isAppOfArity ``List.nil 1 then return some []
   if e.isAppOfArity ``List.cons 3 then
@@ -191,7 +196,7 @@ partial def evalListLit? (e : Expr) : MetaM (Option (List Expr)) := do
 
 /-- Evaluate a concrete bundle into `Bundle.mk` of three list literals; `none` if it is
 not concrete. -/
-def bundleLit? (e : Expr) : MetaM (Option Expr) := do
+meta def bundleLit? (e : Expr) : MetaM (Option Expr) := do
   let e ← whnf e
   unless e.isAppOfArity ``Bundle.mk 4 do return none
   let args := e.getAppArgs
@@ -206,7 +211,7 @@ def bundleLit? (e : Expr) : MetaM (Option Expr) := do
 
 /-- Replace every concrete bundle (a constant or an application of a constant, of type
 `Bundle _`, other than a `Bundle.mk` literal) of `e` by its evaluation `bundleLit?`. -/
-def bundleLitIn (e : Expr) : MetaM Expr :=
+meta def bundleLitIn (e : Expr) : MetaM Expr :=
   Meta.transform e (pre := fun x ↦ do
     let f := x.getAppFn
     unless f.isConst && !x.isAppOf ``Bundle.mk && !x.hasLooseBVars do return .continue
@@ -282,7 +287,7 @@ section Implementation
 open Lean Meta Elab Tactic
 
 /-- The constructors of the inductive type at the head of `ty`, if any. -/
-def headConstructors (ty : Expr) : MetaM (List Name) := do
+meta def headConstructors (ty : Expr) : MetaM (List Name) := do
   let ty ← whnfR ty
   let .const n _ := ty.getAppFn | return []
   let some (.inductInfo info) := (← getEnv).find? n | return []
@@ -291,7 +296,7 @@ def headConstructors (ty : Expr) : MetaM (List Name) := do
 /-- Depth-first backtracking search closing all `goals` (each with its remaining
 constructor depth), with `assumption`, `decide`, the given lemmas and the constructors of
 the head inductive; see `sanity_search`. -/
-partial def sanitySearchGoals (lemmas : Array Expr) : List (MVarId × Nat) → TacticM Bool
+meta partial def sanitySearchGoals (lemmas : Array Expr) : List (MVarId × Nat) → TacticM Bool
   | [] => return true
   | (g, d) :: gs => do
     if ← g.isAssigned then return ← sanitySearchGoals lemmas gs
@@ -321,7 +326,7 @@ partial def sanitySearchGoals (lemmas : Array Expr) : List (MVarId × Nat) → T
     return false
 
 /-- Run `sanitySearchGoals` on the main goal, with the lemmas `ls` and the depth `d`. -/
-def sanitySearch (ls : Array Term) (d : Nat) : TacticM Unit := withMainContext do
+meta def sanitySearch (ls : Array Term) (d : Nat) : TacticM Unit := withMainContext do
   let g ← getMainGoal
   let lemmas ← ls.mapM fun l ↦ Term.elabTerm l none
   unless ← sanitySearchGoals lemmas [(g, d)] do
@@ -390,7 +395,7 @@ section Implementation
 open Lean Meta Elab Tactic
 
 /-- The last hypothesis of the main goal of the form `IsStrandOf t C`. -/
-def findIsStrandOf : TacticM FVarId := withMainContext do
+meta def findIsStrandOf : TacticM FVarId := withMainContext do
   for d in (← getLCtx).decls.toList.reverse do
     let some d := d | continue
     if d.isImplementationDetail then continue

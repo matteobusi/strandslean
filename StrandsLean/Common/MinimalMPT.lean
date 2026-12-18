@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/MinimalMPT.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Bundles
+module
+
+public import StrandsLean.Common.Bundles
+
+@[expose] public section
 
 /-!
 # Minimal positive elements in traces (MPT)

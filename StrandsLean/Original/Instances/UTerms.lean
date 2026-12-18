@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Instances/UTerms.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Strands
-import StrandsLean.Common.SimpAttrs
+module
+
+public import StrandsLean.Common.Strands
+public import StrandsLean.Common.SimpAttrs
+
+@[expose] public section
 
 /-!
 # Terms of the original strand spaces paper

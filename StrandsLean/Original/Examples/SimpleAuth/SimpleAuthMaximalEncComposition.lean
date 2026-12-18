@@ -5,10 +5,14 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/simple_auth/SimpleAuthMaximalEncComposition.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
-import StrandsLean.Original.Instances.Penetrator
-import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEnc
-import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEncWithB
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+public import StrandsLean.Original.Instances.Penetrator
+public import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEnc
+public import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEncWithB
+
+@[expose] public section
 
 /-!
 # Example: composition of two simple authentication protocols, against a maximal penetrator

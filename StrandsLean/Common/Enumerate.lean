@@ -4,12 +4,16 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/Enumerate.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import Mathlib.Data.List.Dedup
-import Mathlib.Data.List.GetD
-import Mathlib.Data.List.Nodup
-import Mathlib.Data.List.Perm.Subperm
-import Mathlib.Data.List.Range
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Data.List.Dedup
+public import Mathlib.Data.List.GetD
+public import Mathlib.Data.List.Nodup
+public import Mathlib.Data.List.Perm.Subperm
+public import Mathlib.Data.List.Range
+public import Mathlib.Tactic.Common
+
+@[expose] public section
 
 /-!
 # Finite enumerations compatible with a causal ordering

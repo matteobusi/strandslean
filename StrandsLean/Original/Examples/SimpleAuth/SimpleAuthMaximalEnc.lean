@@ -5,9 +5,14 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/simple_auth/SimpleAuthMaximalEnc.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+
 -- we depend on `Penetrator` just to avoid code duplication
-import StrandsLean.Original.Instances.Penetrator
+public import StrandsLean.Original.Instances.Penetrator
+
+@[expose] public section
 
 /-!
 # Example: the simple authentication protocol against a maximal penetrator

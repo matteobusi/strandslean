@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/ComputableSemantics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.ProtocolExamples
+module
+
+public import StrandsLean.CPSA.ProtocolExamples
+
+@[expose] public section
 
 /-!
 # Computable CPSA semantics
@@ -414,15 +418,15 @@ def exampleThreadStrand : ℕ → Strand
   | i => (i, [])
 
 /-- The initiator's first send is a role prefix. -/
-private theorem init_send_prefix (B : Name) : exampleProtocol ▷ [⊕ A ⋅ t] :=
+theorem init_send_prefix (B : Name) : exampleProtocol ▷ [⊕ A ⋅ t] :=
   ⟨initRole, eta{{n := t}}{{a := A}}{{b := B}}, [⊖ ⟪A ⋅ t⟫_(K B)], .head _, rfl⟩
 
 /-- The responder's first receive is a role prefix. -/
-private theorem resp_recv_prefix (B : Name) : exampleProtocol ▷ [⊖ A ⋅ t] :=
+theorem resp_recv_prefix (B : Name) : exampleProtocol ▷ [⊖ A ⋅ t] :=
   ⟨respRole, eta{{n := t}}{{a := A}}{{b := B}}, [⊕ ⟪A ⋅ t⟫_(K B)], .tail _ (.head _), rfl⟩
 
 /-- The responder's full trace is a role prefix. -/
-private theorem resp_prefix : exampleProtocol ▷ [⊖ A ⋅ t] ++ [⊕ ⟪A ⋅ t⟫_(K B)] :=
+theorem resp_prefix : exampleProtocol ▷ [⊖ A ⋅ t] ++ [⊕ ⟪A ⋅ t⟫_(K B)] :=
   ⟨respRole, eta{{n := t}}{{a := A}}{{b := B}}, [], .tail _ (.head _), rfl⟩
 
 /-- A bundle derivation of the complete run of the example

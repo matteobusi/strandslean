@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Examples/kmp/KMP_closure.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.KMP.KMPPolicies
+module
+
+public import StrandsLean.Original.Examples.KMP.KMPPolicies
+
+@[expose] public section
 
 /-!
 # Closures of key management policies

@@ -4,10 +4,14 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/EnumerationSemantics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Enumerate
-import StrandsLean.Common.BundleSizeInduction
-import StrandsLean.CPSA.LabelledSemantics
-import StrandsLean.CPSA.Instances.DefaultInstances
+module
+
+public import StrandsLean.Common.Enumerate
+public import StrandsLean.Common.BundleSizeInduction
+public import StrandsLean.CPSA.LabelledSemantics
+public import StrandsLean.CPSA.Instances.DefaultInstances
+
+@[expose] public section
 
 /-!
 # Compatible enumerations are realized by labelled executions

@@ -4,13 +4,17 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/Strands.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import Mathlib.Logic.Relation
-import Mathlib.Data.List.Basic
-import Mathlib.Data.List.Lattice
-import Mathlib.Tactic.Common
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Tauto
-import Mathlib.Tactic.Push
+module
+
+public import Mathlib.Logic.Relation
+public import Mathlib.Data.List.Basic
+public import Mathlib.Data.List.Lattice
+public import Mathlib.Tactic.Common
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Tauto
+public import Mathlib.Tactic.Push
+
+@[expose] public section
 
 /-!
 # Strands, nodes and edges
@@ -304,7 +308,11 @@ section Decidability
 
 /-- The communication relation `⟶` is decidable. -/
 instance : DecidableRel (Interstrand (S := S)) := fun n n' ↦ by
-  unfold Interstrand; split <;> infer_instance
+  -- Case on the two signed terms rather than `split`: `split` goes through the match
+  -- splitter, a private auxiliary that kernel `decide` cannot see from other modules.
+  unfold Interstrand
+  generalize term n = a; generalize term n' = b
+  cases a <;> cases b <;> dsimp only <;> infer_instance
 
 /-- The strand-succession relation `⟹` is decidable. -/
 instance : DecidableRel (Intrastrand (S := S)) := fun n n' ↦ by

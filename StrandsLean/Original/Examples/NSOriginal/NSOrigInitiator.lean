@@ -5,7 +5,11 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/ns_original/NS_orig_initiator.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSOriginal.NSOrigProtocol
+module
+
+public import StrandsLean.Original.Examples.NSOriginal.NSOrigProtocol
+
+@[expose] public section
 
 /-!
 # Basic facts about the initiator of the original Needham-Schroeder protocol

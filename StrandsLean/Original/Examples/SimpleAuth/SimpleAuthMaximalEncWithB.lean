@@ -5,11 +5,16 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/simple_auth/SimpleAuthMaximalEncWithB.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Instances.DefaultInstances
+module
+
+public import StrandsLean.Original.Instances.DefaultInstances
+
 -- we depend on `Penetrator` just to avoid code duplication
-import StrandsLean.Original.Instances.Penetrator
+public import StrandsLean.Original.Instances.Penetrator
 -- we reuse the maximal penetrator
-import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEnc
+public import StrandsLean.Original.Examples.SimpleAuth.SimpleAuthMaximalEnc
+
+@[expose] public section
 
 /-!
 # Example: the variant with `B` in the ciphertext, against a maximal penetrator

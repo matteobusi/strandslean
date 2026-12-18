@@ -4,9 +4,14 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/StrandsTacticsFunctor.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Strands
-import StrandsLean.Common.SimpAttrs
-import StrandsLean.Common.LogicalFacts
+module
+
+public import StrandsLean.Common.Strands
+public import StrandsLean.Common.SimpAttrs
+public import StrandsLean.Common.LogicalFacts
+public meta import Lean
+
+@[expose] public section
 
 /-!
 # Strand tactics
@@ -126,11 +131,10 @@ end LogicLemmas
 
 /-! ### Simp sets -/
 
-attribute [simplify_prop_simps] eq_self ne_eq reduceCtorEq or_False_l or_False_r or_True_l
+attribute [simplify_prop_simps] eq_self ne_eq or_False_l or_False_r or_True_l
   or_True_r and_True_l and_True_r and_False_l and_False_r explosion false_implication notTrue
   notFalse true_implies not_not SignedTerm.uns_plus SignedTerm.uns_minus SignedTerm.IsPositive
-  ite_true ite_false Nat.zero_add Nat.reduceLT Nat.reduceAdd Nat.reduceSub Nat.reduceEqDiff
-  Nat.reduceLeDiff Nat.lt_irrefl
+  ite_true ite_false Nat.zero_add Nat.lt_irrefl
 
 attribute [strands_simp] Node.term Node.unsTerm SignedTerm.uns_plus SignedTerm.uns_minus
   Node.IsPositive Node.IsNegative List.getD_cons_zero List.getD_cons_succ List.getD_nil
@@ -170,7 +174,7 @@ open Lean Elab Tactic Meta
 
 /-- The hypotheses `l = tr s`, `tr s = l` and `n.index = i` of the main goal, as simp
 arguments (`← h`, `h`, `h`), used by `simplify_term` to compute traces and indices. -/
-def traceRewrites : TacticM (Array (TSyntax ``Lean.Parser.Tactic.simpLemma)) :=
+meta def traceRewrites : TacticM (Array (TSyntax ``Lean.Parser.Tactic.simpLemma)) :=
   withMainContext do
     let mut out := #[]
     for d in ← getLCtx do
@@ -185,7 +189,7 @@ def traceRewrites : TacticM (Array (TSyntax ``Lean.Parser.Tactic.simpLemma)) :=
     return out
 
 /-- Run `simplify_term` at the given simp location syntax (the goal if `none`). -/
-def simplifyTermAt (loc : Option (TSyntax ``Lean.Parser.Tactic.location)) : TacticM Unit := do
+meta def simplifyTermAt (loc : Option (TSyntax ``Lean.Parser.Tactic.location)) : TacticM Unit := do
   let rws ← traceRewrites
   let simpTac ← match loc with
     | none => `(tactic| simp -failIfUnchanged only [strands_simp, term_simps, eq_self,
@@ -222,7 +226,7 @@ section Implementation
 open Lean Elab Tactic Meta
 
 /-- A Rocq-style fresh name: `base` if unused, else `base0`, `base1`, … -/
-def rocqFreshName (base : Name) (avoid : List Name := []) : TacticM Name :=
+meta def rocqFreshName (base : Name) (avoid : List Name := []) : TacticM Name :=
   withMainContext do
     let lctx ← getLCtx
     let used (n : Name) := (lctx.findFromUserName? n).isSome || avoid.contains n
@@ -232,7 +236,7 @@ def rocqFreshName (base : Name) (avoid : List Name := []) : TacticM Name :=
     return base.appendAfter (toString i)
 
 /-- Run `x` on every goal, collecting the resulting goals. -/
-def forEachGoal (x : TacticM Unit) : TacticM Unit := do
+meta def forEachGoal (x : TacticM Unit) : TacticM Unit := do
   let mut acc := #[]
   for g in ← getGoals do
     if ← g.isAssigned then continue
@@ -242,18 +246,19 @@ def forEachGoal (x : TacticM Unit) : TacticM Unit := do
   setGoals acc.toList
 
 /-- One simplification phase of `simplify_prop` on hypothesis `h`. -/
-def simplifyPropStep (h : Ident) (dec : Bool) : TacticM Unit := do
+meta def simplifyPropStep (h : Ident) (dec : Bool) : TacticM Unit := do
   if dec then
     evalTactic (← `(tactic| try push +distrib Not at $h:ident))
     evalTactic (← `(tactic| try simp only [imp_iff_not_or] at $h:ident))
-  evalTactic (← `(tactic| try simp only [simplify_prop_simps, term_simps, not_or] at $h:ident))
+  evalTactic (← `(tactic| try simp only [simplify_prop_simps, term_simps, not_or,
+    reduceCtorEq, Nat.reduceLT, Nat.reduceAdd, Nat.reduceSub, Nat.reduceEqDiff, Nat.reduceLeDiff] at $h:ident))
   if (← getGoals).isEmpty then return
   evalTactic (← `(tactic| term_tactic_in $h:ident))
 
 /-- The recursive core of `simplify_prop in h` (Rocq `simplify_prop_inner`): simplify `h`,
 then destruct it if it is a conjunction or a disjunction, and recurse on the parts.
 Works on the main goal only and leaves all the resulting goals. -/
-partial def simplifyPropInner (h : Name) (dec : Bool) : TacticM Unit := focus do
+meta partial def simplifyPropInner (h : Name) (dec : Bool) : TacticM Unit := focus do
   let hId := mkIdent h
   simplifyPropStep hId dec
   if (← getGoals).isEmpty then return
@@ -276,7 +281,7 @@ partial def simplifyPropInner (h : Name) (dec : Bool) : TacticM Unit := focus do
 /-- Substitute all variable equations `x = e`/`e = x` of the main goal, like `subst_vars`
 (Rocq `subst`), but when both sides are variables, eliminate an inaccessible one (e.g.
 introduced by `cases`) rather than a named one, so that user-chosen names survive. -/
-partial def substVarsPreferNamed (tried : Std.HashSet FVarId := {}) : TacticM Unit := do
+meta partial def substVarsPreferNamed (tried : Std.HashSet FVarId := {}) : TacticM Unit := do
   if (← getGoals).isEmpty then return
   let cand ← withMainContext do
     for d in ← getLCtx do
@@ -301,7 +306,7 @@ partial def substVarsPreferNamed (tried : Std.HashSet FVarId := {}) : TacticM Un
 
 /-- `simplify_prop in h` (Rocq `simplify_prop in H [using decidability]`): the recursive
 simplification followed by `substVarsPreferNamed` and `st_easy` on every resulting goal. -/
-def simplifyPropHyp (h : Name) (dec : Bool) : TacticM Unit := focus do
+meta def simplifyPropHyp (h : Name) (dec : Bool) : TacticM Unit := focus do
   simplifyPropInner h dec
   forEachGoal do
     substVarsPreferNamed
@@ -309,8 +314,9 @@ def simplifyPropHyp (h : Name) (dec : Bool) : TacticM Unit := focus do
 
 /-- `simplify_prop in |- *` (Rocq): simplify the goal; if it is a negation `¬ P`
 (`P → False`), introduce `P` as `Hcontra` and simplify it. -/
-def simplifyPropGoal : TacticM Unit := focus do
-  evalTactic (← `(tactic| try simp only [simplify_prop_simps, term_simps]))
+meta def simplifyPropGoal : TacticM Unit := focus do
+  evalTactic (← `(tactic| try simp only [simplify_prop_simps, term_simps,
+    reduceCtorEq, Nat.reduceLT, Nat.reduceAdd, Nat.reduceSub, Nat.reduceEqDiff, Nat.reduceLeDiff]))
   if (← getGoals).isEmpty then return
   evalTactic (← `(tactic| term_tactic))
   if (← getGoals).isEmpty then return
@@ -323,14 +329,14 @@ def simplifyPropGoal : TacticM Unit := focus do
     simplifyPropHyp hc false
 
 /-- The accessible propositional hypotheses of the main goal. -/
-def propHypNames : TacticM (Array Name) := withMainContext do
+meta def propHypNames : TacticM (Array Name) := withMainContext do
   (← getLCtx).foldlM (init := #[]) fun acc d ↦ do
     if d.isImplementationDetail || d.userName.hasMacroScopes then return acc
     if ← isProp d.type then return acc.push d.userName else return acc
 
 /-- `simplify_prop in * |-`: `simplify_prop in h` on every (accessible) propositional
 hypothesis `h`, in every resulting goal. -/
-def simplifyPropAllHyps : TacticM Unit := do
+meta def simplifyPropAllHyps : TacticM Unit := do
   for h in ← propHypNames do
     forEachGoal do
       if (← withMainContext do return (← getLCtx).findFromUserName? h).isSome then
@@ -410,7 +416,7 @@ section Implementation
 open Lean Elab Tactic Meta
 
 /-- The recursive core of `st_implication`. -/
-partial def stImplicationCore (h : Name) : TacticM Unit := focus do
+meta partial def stImplicationCore (h : Name) : TacticM Unit := focus do
   simplifyPropHyp h false
   forEachGoal do
     let some d := (← withMainContext do return (← getLCtx).findFromUserName? h) | return

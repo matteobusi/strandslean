@@ -5,8 +5,12 @@ Released under the license found in the LICENSE file.
 Port of `Original/Examples/nsl/NSL_auth_responder.v` from StrandsRocq
 (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.NSL.NSLInitiator
-import StrandsLean.Original.Examples.NSL.NSLResponder
+module
+
+public import StrandsLean.Original.Examples.NSL.NSLInitiator
+public import StrandsLean.Original.Examples.NSL.NSLResponder
+
+@[expose] public section
 
 /-!
 # NSL: authentication guarantee for the responder

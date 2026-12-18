@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Examples/kmp/KMP_sanity.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.KMP.KMPSecrecy
-import StrandsLean.Original.Examples.KMP.KMPRuns
+module
+
+public import StrandsLean.Original.Examples.KMP.KMPSecrecy
+public import StrandsLean.Original.Examples.KMP.KMPRuns
+
+@[expose] public section
 
 /-!
 # Sanity checks for KMP with the original closure

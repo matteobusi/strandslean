@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Original/Examples/kmp/KMP_runs.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Original.Examples.KMP.KMPPolicyExamples
+module
+
+public import StrandsLean.Original.Examples.KMP.KMPPolicyExamples
+
+@[expose] public section
 
 /-!
 # Runs of the key management protocol

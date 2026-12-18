@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/BundleSizeInduction.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.BundleInductive
+module
+
+public import StrandsLean.Common.BundleInductive
+
+@[expose] public section
 
 /-!
 # Induction on the size of bundles

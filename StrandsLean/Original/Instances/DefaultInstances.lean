@@ -6,13 +6,17 @@ Port of `Original/Instances/EmbeddedTraceStrands.v` and
 `Original/Instances/DefaultInstances.v` (with `Common/DefaultInstanceFunctor.v`)
 from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Bundles
-import StrandsLean.Common.StrandsTactics
-import StrandsLean.Common.EmbeddedTraceStrands
-import StrandsLean.Original.Instances.UTermsTactics
-import StrandsLean.Common.BundleInductive
-import StrandsLean.Common.MinimalMPT
-import StrandsLean.Common.SanityTactics
+module
+
+public import StrandsLean.Common.Bundles
+public import StrandsLean.Common.StrandsTactics
+public import StrandsLean.Common.EmbeddedTraceStrands
+public import StrandsLean.Original.Instances.UTermsTactics
+public import StrandsLean.Common.BundleInductive
+public import StrandsLean.Common.MinimalMPT
+public import StrandsLean.Common.SanityTactics
+
+@[expose] public section
 
 /-!
 # Default instances

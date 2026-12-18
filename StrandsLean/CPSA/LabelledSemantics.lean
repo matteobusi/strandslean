@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `CPSA/LabelledSemantics.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.CPSA.ComputableSemantics
+module
+
+public import StrandsLean.CPSA.ComputableSemantics
+
+@[expose] public section
 
 /-!
 # Type-level labelled CPSA semantics

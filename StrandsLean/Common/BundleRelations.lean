@@ -4,7 +4,11 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/BundleRelations.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.Strands
+module
+
+public import StrandsLean.Common.Strands
+
+@[expose] public section
 
 /-!
 # The causal orders `≺` and `⪯` of an edge set

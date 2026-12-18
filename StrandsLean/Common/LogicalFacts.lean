@@ -4,9 +4,13 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/LogicalFacts.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import Mathlib.Basic.Logic.Basic
-import Mathlib.Tactic.Push
-import Mathlib.Tactic.Tauto
+module
+
+public import Mathlib.Basic.Logic.Basic
+public import Mathlib.Tactic.Push
+public import Mathlib.Tactic.Tauto
+
+@[expose] public section
 
 /-!
 # Logical facts

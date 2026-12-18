@@ -4,8 +4,12 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/Bundles.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import StrandsLean.Common.BundleRelations
-import StrandsLean.Common.RelMinimal
+module
+
+public import StrandsLean.Common.BundleRelations
+public import StrandsLean.Common.RelMinimal
+
+@[expose] public section
 
 /-!
 # Bundles

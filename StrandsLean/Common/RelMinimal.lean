@@ -4,9 +4,13 @@ Released under the license found in the LICENSE file.
 
 Port of `Common/RelMinimal.v` from StrandsRocq (tag `sep-2026-release`).
 -/
-import Mathlib.Order.Defs.Unbundled
-import Mathlib.Data.List.Basic
-import Mathlib.Tactic.Common
+module
+
+public import Mathlib.Order.Defs.Unbundled
+public import Mathlib.Data.List.Basic
+public import Mathlib.Tactic.Common
+
+@[expose] public section
 
 /-!
 # Minimal elements of finite sets
